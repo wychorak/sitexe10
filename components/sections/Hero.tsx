@@ -7,116 +7,107 @@ import HeroCanvas from "../three/HeroCanvas"
 import { SITE_CONFIG } from "@/lib/constants"
 
 const TARGET = "sitexe"
+const GLYPHS = "!@#$%^&*<>?/|\\[]{}~=+;:_-§±©®™×÷¿¡ΩΨΔΛΞΣФЖДξψωφ01"
 
-// ── Neon Wave Title — letters ignite one by one, then reset and repeat ──────
+// ── Hacker Scramble Title — random glyphs resolve into name, loops ──────────
 function NeonWaveTitle() {
   const containerRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    const letters = containerRef.current?.querySelectorAll<HTMLSpanElement>(".hero-letter")
-    if (!letters) return
+    const spans = containerRef.current?.querySelectorAll<HTMLSpanElement>(".hero-letter")
+    if (!spans) return
 
-    let animId: ReturnType<typeof setTimeout>
-    let cancelFlag = false
+    let cancelled = false
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const intervals: ReturnType<typeof setInterval>[] = []
 
-    const DIM   = { color: "#0a2a1a", textShadow: "none", opacity: 0.25 }
-    const PEAK  = {
-      color: "#ffffff",
-      textShadow: [
-        "0 0 8px #00ff9f",
-        "0 0 20px #00ff9f",
-        "0 0 55px #00ff9fcc",
-        "0 0 100px #00ff9f66",
-        "0 0 160px #00ff9f33",
-      ].join(", "),
-      opacity: 1,
-    }
-    const LIT   = {
-      color: "#00ff9f",
-      textShadow: "0 0 30px #00ff9faa, 0 0 60px #00ff9f44",
-      opacity: 1,
-    }
+    const rnd = (arr: string) => arr[Math.floor(Math.random() * arr.length)]
 
-    const applyStyle = (el: HTMLSpanElement, s: typeof DIM) => {
-      el.style.color      = s.color
-      el.style.textShadow = s.textShadow
-      el.style.opacity    = String(s.opacity)
-    }
-
-    // Start all dim
-    letters.forEach(el => applyStyle(el, DIM))
-
-    const runWave = () => {
-      if (cancelFlag) return
-
-      // Phase 1: ignite wave left→right
-      const STAGGER = 130   // ms between each letter peak
-      const HOLD    = 160   // ms letter stays at PEAK before settling to LIT
-      const PAUSE   = 2800  // ms to hold LIT before resetting
-
-      letters.forEach((el, i) => {
-        const t1 = setTimeout(() => {
-          if (cancelFlag) return
-          applyStyle(el, PEAK)
-        }, i * STAGGER)
-
-        const t2 = setTimeout(() => {
-          if (cancelFlag) return
-          applyStyle(el, LIT)
-        }, i * STAGGER + HOLD)
-
-        animId = t2 // just keep last one (cleanup via cancelFlag)
-        void t1
+    const scrambleLetter = (el: HTMLSpanElement, finalChar: string, duration: number) =>
+      new Promise<void>(resolve => {
+        const iv = setInterval(() => {
+          if (cancelled) { clearInterval(iv); resolve(); return }
+          el.textContent = rnd(GLYPHS)
+          el.style.color = "#00ff9f"
+          el.style.textShadow = "0 0 10px #00ff9f, 0 0 30px #00ff9f88"
+          el.style.opacity = "1"
+        }, 40)
+        intervals.push(iv)
+        const t = setTimeout(() => {
+          clearInterval(iv)
+          if (!cancelled) {
+            el.textContent = finalChar
+            el.style.color = "#ffffff"
+            el.style.textShadow = "0 0 12px #ffffff44"
+            el.style.opacity = "1"
+          }
+          resolve()
+        }, duration)
+        timers.push(t)
       })
 
-      const totalWave = (letters.length - 1) * STAGGER + HOLD
-      // Phase 2: hold, then dim all & loop
+    const runLoop = () => {
+      if (cancelled) return
+
+      // Reset all to dim
+      spans.forEach(el => {
+        el.textContent = rnd(GLYPHS)
+        el.style.color = "#0a2a1a"
+        el.style.textShadow = "none"
+        el.style.opacity = "0"
+      })
+
+      // Stagger scramble each letter into its final char
+      const STAGGER = 180
+      const SCRAMBLE_DUR = 600
+
+      Array.from(spans).forEach((el, i) => {
+        const t = setTimeout(() => {
+          if (!cancelled) scrambleLetter(el, TARGET[i], SCRAMBLE_DUR)
+        }, i * STAGGER)
+        timers.push(t)
+      })
+
+      // After all resolved, hold then restart
+      const totalTime = (spans.length - 1) * STAGGER + SCRAMBLE_DUR + 3000
       const tLoop = setTimeout(() => {
-        if (cancelFlag) return
-        // Fade-out wave right→left
-        letters.forEach((el, i) => {
-          const t = setTimeout(() => {
-            if (cancelFlag) return
-            applyStyle(el, DIM)
-          }, i * 60)
-          void t
-        })
-        const tRepeat = setTimeout(() => {
-          if (!cancelFlag) runWave()
-        }, letters.length * 60 + 400)
-        void tRepeat
-      }, totalWave + PAUSE)
-      void tLoop
+        if (!cancelled) runLoop()
+      }, totalTime)
+      timers.push(tLoop)
     }
 
-    const initTimer = setTimeout(runWave, 300)
+    const tInit = setTimeout(runLoop, 400)
+    timers.push(tInit)
+
     return () => {
-      cancelFlag = true
-      clearTimeout(initTimer)
-      clearTimeout(animId)
+      cancelled = true
+      timers.forEach(clearTimeout)
+      intervals.forEach(clearInterval)
     }
   }, [])
 
   return (
     <h1
       ref={containerRef}
-      className="font-orbitron font-black uppercase tracking-widest leading-none select-none cursor-default"
-      style={{ fontSize: "clamp(3.5rem, 12vw, 10rem)", letterSpacing: "0.18em" }}
+      className="font-mono font-black uppercase tracking-wide leading-none select-none cursor-default"
+      style={{ fontSize: "clamp(2rem, 8vw, 5.5rem)", letterSpacing: "0.06em" }}
     >
+      <span style={{ color: "#00ff9f", textShadow: "0 0 20px #00ff9faa" }}>{"{ "}</span>
       {TARGET.split("").map((char, i) => (
         <span
           key={i}
           className="hero-letter"
           style={{
             display: "inline-block",
-            transition: "color 0.18s ease, text-shadow 0.22s ease, opacity 0.22s ease",
-            color: "#0a2a1a",
-            opacity: 0.25,
+            transition: "color 0.15s ease, text-shadow 0.2s ease, opacity 0.2s ease",
+            color: "#ffffff",
+            opacity: 1,
           }}
         >
           {char}
         </span>
       ))}
+      <span style={{ color: "#00ff9f", textShadow: "0 0 20px #00ff9faa" }}>{" }"}</span>
     </h1>
   )
 }

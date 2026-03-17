@@ -1,9 +1,59 @@
 "use client"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
+
+const GLYPHS = "!@#$%^&*<>?/|\\[]{}~=+;:_-§±©®™×÷ΩΨΔΛΞΣξψωφ01"
+
+function ScrambleLogo() {
+  const ref = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let cancelled = false
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const intervals: ReturnType<typeof setInterval>[] = []
+    const rnd = (s: string) => s[Math.floor(Math.random() * s.length)]
+
+    const runLoop = () => {
+      if (cancelled) return
+      // scramble
+      const iv = setInterval(() => {
+        if (cancelled) { clearInterval(iv); return }
+        el.textContent = rnd(GLYPHS)
+        el.style.color = "#00ff9f"
+        el.style.textShadow = "0 0 8px #00ff9f, 0 0 20px #00ff9f88"
+      }, 40)
+      intervals.push(iv)
+      // resolve to "s"
+      const t1 = setTimeout(() => {
+        clearInterval(iv)
+        if (!cancelled) {
+          el.textContent = "s"
+          el.style.color = "#ffffff"
+          el.style.textShadow = "0 0 12px #00ff9faa"
+        }
+        // hold then loop
+        const t2 = setTimeout(() => { if (!cancelled) runLoop() }, 2500)
+        timers.push(t2)
+      }, 500)
+      timers.push(t1)
+    }
+
+    const tInit = setTimeout(runLoop, 600)
+    timers.push(tInit)
+    return () => {
+      cancelled = true
+      timers.forEach(clearTimeout)
+      intervals.forEach(clearInterval)
+    }
+  }, [])
+
+  return <span ref={ref} style={{ color: "#ffffff" }}>s</span>
+}
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -52,7 +102,7 @@ export default function Navbar() {
           className="font-mono text-xl font-bold text-white tracking-tighter"
           aria-label="Przejdz do strony glownej"
         >
-          <span className="text-matrix">{"{"}</span> {SITE_CONFIG.name} <span className="text-matrix">{"}"}</span>
+          <span className="text-matrix">{"{"}</span><ScrambleLogo /><span className="text-matrix">{"}"}</span>
           <span className="animate-pulse text-matrix">_</span>
         </Link>
 
