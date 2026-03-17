@@ -5,74 +5,40 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
 
-type WindowWithLenis = Window & {
-  __lenis?: any
-}
-
 export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
-  const [lenis, setLenis] = useState<any>(null)
-
-  useEffect(() => {
-    setLenis((window as WindowWithLenis).__lenis)
-  }, [])
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden"
-    } else {
-      document.body.style.overflow = "unset"
-    }
+    document.body.style.overflow = isOpen ? "hidden" : ""
+    return () => { document.body.style.overflow = "" }
   }, [isOpen])
 
-  // <-- Nowa funkcja obsługująca płynny scroll dla nawigacji
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
-      e.preventDefault();
-
-      if (lenis) {
-        lenis.scrollTo(href, {
-          duration: 1.5,
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-          immediate: false,
-        });
-      } else {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-      }
+      e.preventDefault()
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" })
     }
-    
-    // Zamykamy menu po kliknięciu (przydatne na mobile)
-    setIsOpen(false);
-  };
+    setIsOpen(false)
+  }
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setIsOpen(false)
-
     if (pathname === "/") {
       e.preventDefault()
-
-      if (lenis) {
-        lenis.scrollTo(0, {
-          duration: 1.2,
-          easing: (t: number) => 1 - Math.pow(1 - t, 3),
-          immediate: false,
-        })
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" })
-      }
+      window.scrollTo({ top: 0, behavior: "smooth" })
     }
   }
 
   return (
-    <motion.header 
+    <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
@@ -89,23 +55,24 @@ export default function Navbar() {
           <span className="text-matrix">{"{"}</span> {SITE_CONFIG.name} <span className="text-matrix">{"}"}</span>
           <span className="animate-pulse text-matrix">_</span>
         </Link>
-        
+
         <nav className="hidden md:flex gap-8">
           {NAV_LINKS.map((link) => (
-            <a 
-              key={`${link.name}-${link.href}`} 
+            <a
+              key={`${link.name}-${link.href}`}
               href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)} // <-- Dodany event
+              onClick={(e) => handleNavClick(e, link.href)}
               className="font-mono text-sm text-gray-400 hover:text-cyan transition-colors hover:text-glow-cyan"
             >
               {link.name}
             </a>
           ))}
         </nav>
-        
-        <button 
+
+        <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden font-mono text-matrix border border-matrix px-3 py-1 text-sm hover:bg-matrix hover:text-black transition-colors"
+          aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
         >
           {isOpen ? "[ ZAMKNIJ ]" : "[ MENU ]"}
         </button>
@@ -124,17 +91,17 @@ export default function Navbar() {
               <motion.a
                 key={`${link.name}-${link.href}`}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)} // <-- Dodany event
+                onClick={(e) => handleNavClick(e, link.href)}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.07 }}
                 className="font-mono text-xl font-bold text-gray-400 hover:text-cyan py-6 border-b border-gray-900 transition-colors"
               >
                 <span className="text-matrix mr-4 text-xs opacity-50">{`0${i + 1}`}</span>
                 {link.name}
               </motion.a>
             ))}
-            
+
             <div className="mt-10 font-mono text-xs text-matrix opacity-50 animate-pulse">
               {"// SYSTEM.OCZEKUJE_NA_DANE_"}
             </div>

@@ -1,6 +1,6 @@
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
-import { JetBrains_Mono, Inter } from "next/font/google"
+import { JetBrains_Mono, Inter, Orbitron } from "next/font/google"
 import { Toaster } from "sonner"
 import { SITE_CONFIG } from "@/lib/constants"
 import { cn } from "@/lib/utils"
@@ -8,6 +8,7 @@ import LenisProvider from "@/components/providers/LenisProvider"
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const fontMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontOrbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron", weight: ["700", "800", "900"] })
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
@@ -45,7 +46,8 @@ export default function RootLayout({
       <body className={cn(
         "min-h-screen bg-cyber-dark font-sans antialiased scanlines",
         fontSans.variable,
-        fontMono.variable
+        fontMono.variable,
+        fontOrbitron.variable
       )}>
         <LenisProvider>
           {children}
