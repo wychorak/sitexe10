@@ -97,9 +97,9 @@ export const PROJECTS = [
   {
     id: 1,
     title: "Projekt: LUMINA",
-    category: "Aplikacja Web",
-    image: "/images/placeholder-1.jpg", // TODO: Podmień obrazki w public/images
-    link: "https://my-google-ai-studio-applet-733146659897.us-west1.run.app/",
+    category: "Kancelaria Prawna",
+    image: "/images/placeholder-1.jpg",
+    link: "https://wychorak.github.io/test1",
   },
   {
     id: 2,
@@ -111,8 +111,8 @@ export const PROJECTS = [
   {
     id: 3,
     title: "Projekt: PRIZM_DRIVE",
-    category: "Przechowywanie Danych",
+    category: "Szkoła Jazdy",
     image: "/images/placeholder-3.jpg",
-    link: "https://prizm-drive-733146659897.us-west1.run.app/",
+    link: "https://wychorak.github.io/test3",
   },
 ]

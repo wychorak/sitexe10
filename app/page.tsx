@@ -7,8 +7,6 @@ import Services from "@/components/sections/Services"
 import TechStack from "@/components/sections/TechStack"
 import Portfolio from "@/components/sections/Portfolio"
 import WhyUs from "@/components/sections/WhyUs"
-import Process from "@/components/sections/Process"
-// import Testimonials from "@/components/sections/Testimonials"
 import Contact from "@/components/sections/Contact"
 
 export default function Home() {
@@ -16,14 +14,13 @@ export default function Home() {
     <main className="relative w-full overflow-hidden">
       <MatrixRain />
       <Navbar />
-      
+
       <div className="relative z-10 flex flex-col items-center w-full">
         <Hero />
         <Services />
         <TechStack />
         <Portfolio />
         <WhyUs />
-        <Process />
         <Contact />
       </div>
 
