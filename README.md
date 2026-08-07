@@ -1,17 +1,39 @@
-# Sitexe 🚀
+# Sitexe Agency Website
 
-## 🔥 Stack technologiczny
-- Framework: Next.js 15 (App Router) + React 19
-- Styling: Tailwind CSS v4 (z własnymi CSS Variables w globals.css)
-- 3D & Efekty: `@react-three/fiber`, `@react-three/postprocessing`, customowy deszcz matrixa na Canvas API
-- Animacje: Framer Motion (`motion/react`)
-- Scroll: Lenis
-- Formularze: React Hook Form + Zod
-- Powiadomienia (Toast): Sonner
-- Ikony: Lucide React
+> Status: working marketing-site implementation.
 
-## 🛠️ Instalacja & Uruchomienie
+A high-motion, cyber-inspired website for a Polish web and mobile development agency. The project combines a strong visual system with a functional server-side contact endpoint.
 
-1. Zainstaluj pakiety (wszystkie wymogi z zadania):
+## Highlights
+
+- responsive Next.js App Router site
+- animated hero, sections and navigation
+- Three.js/react-three-fiber visual effects
+- accessible contact form with server-side email delivery
+- service, technology, process and portfolio sections
+- privacy-policy route and responsive mobile navigation
+
+## Stack
+
+Next.js 16, React 19, TypeScript, Tailwind CSS, Motion, Three.js, React Three Fiber, Lenis, React Hook Form, Zod and Nodemailer.
+
+## Run locally
+
 ```bash
-npm install next react react-dom typescript tailwindcss @tailwindcss/postcss postcss motion @react-three/fiber @react-three/drei @react-three/postprocessing lenis lucide-react sonner react-hook-form @hookform/resolvers zod three @types/three clsx tailwind-merge
+npm ci
+npm run dev
+```
+
+The contact endpoint requires:
+
+```dotenv
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+CONTACT_EMAIL=
+```
+
+## Verification
+
+`npm run lint` and `npm run build` pass on the current source, and `npm audit --omit=dev` reports no production dependency vulnerabilities. Configure rate limiting and production mail-service monitoring before deployment.

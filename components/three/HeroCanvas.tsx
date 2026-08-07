@@ -34,7 +34,7 @@ function NoGPUToast({ onClose }: { onClose: () => void }) {
       >
         {/* Scanline top bar */}
         <div className="flex items-center justify-between px-3 py-2 border-b border-matrix/30 bg-matrix/5">
-          <span className="text-matrix tracking-widest uppercase text-[10px]">// SYSTEM_ALERT</span>
+          <span className="text-matrix tracking-widest uppercase text-[10px]">{"// SYSTEM_ALERT"}</span>
           <button
             onClick={triggerClose}
             className="text-gray-600 hover:text-matrix transition-colors leading-none text-base"

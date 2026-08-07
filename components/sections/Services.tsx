@@ -3,7 +3,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import {
   Globe, Smartphone, CreditCard, Database, Server, Palette,
-  ArrowUpRight, ChevronDown, CheckCircle2, Zap, ShieldCheck, Clock, type LucideIcon
+  ChevronDown, CheckCircle2, Zap, ShieldCheck, Clock, type LucideIcon
 } from "lucide-react"
 import { SERVICES } from "@/lib/constants"
 import { fadeInUp, staggerContainer } from "@/lib/animations"
@@ -155,7 +155,7 @@ function CoreServiceCard({ service, i }: { service: (typeof SERVICES)[0]["items"
 
                 {/* Column 1: Stats / bars */}
                 <div>
-                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>// Parametry</p>
+                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>{"// Parametry"}</p>
                   <div className="flex flex-col gap-3">
                     {info.stats.map((stat) => (
                       <div key={stat.label}>
@@ -180,7 +180,7 @@ function CoreServiceCard({ service, i }: { service: (typeof SERVICES)[0]["items"
 
                 {/* Column 2: Features checklist */}
                 <div>
-                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>// Funkcje</p>
+                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>{"// Funkcje"}</p>
                   <ul className="flex flex-col gap-2">
                     {info.features.map((f) => (
                       <li key={f} className="flex items-start gap-2 font-mono text-xs text-gray-400">
@@ -193,7 +193,7 @@ function CoreServiceCard({ service, i }: { service: (typeof SERVICES)[0]["items"
 
                 {/* Column 3: Types / tags */}
                 <div>
-                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>// Rodzaje</p>
+                  <p className={`font-mono text-[10px] tracking-widest ${accent} mb-3 uppercase`}>{"// Rodzaje"}</p>
                   <div className="flex flex-wrap gap-2">
                     {info.types.map((t) => (
                       <span

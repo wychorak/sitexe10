@@ -3,7 +3,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
+import { NAV_LINKS } from "@/lib/constants"
 
 const GLYPHS = "!@#$%^&*<>?/|\\[]{}~=+;:_-§±©®™×÷ΩΨΔΛΞΣξψωφ01"
 

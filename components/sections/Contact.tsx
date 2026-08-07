@@ -76,7 +76,7 @@ export default function Contact() {
             className="lg:col-span-2 flex flex-col gap-4"
           >
             <div className="border border-matrix/25 bg-[#050505] p-6 flex-1">
-              <p className="font-mono text-[10px] text-matrix tracking-widest mb-5 uppercase">// Dane kontaktowe</p>
+              <p className="font-mono text-[10px] text-matrix tracking-widest mb-5 uppercase">{"// Dane kontaktowe"}</p>
               <div className="flex flex-col gap-5">
                 {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-3 group">
@@ -98,7 +98,7 @@ export default function Contact() {
               </div>
 
               <div className="mt-8 pt-6 border-t border-gray-900">
-                <p className="font-mono text-[10px] text-gray-600 mb-2 tracking-widest uppercase">// Czas odpowiedzi</p>
+                <p className="font-mono text-[10px] text-gray-600 mb-2 tracking-widest uppercase">{"// Czas odpowiedzi"}</p>
                 <div className="flex items-end gap-2">
                   <span className="font-mono text-3xl font-black text-matrix">24h</span>
                   <span className="font-mono text-xs text-gray-500 mb-1">od otrzymania wiadomości</span>
@@ -106,7 +106,7 @@ export default function Contact() {
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-900">
-                <p className="font-mono text-[10px] text-gray-600 mb-2 tracking-widest uppercase">// Model płatności</p>
+                <p className="font-mono text-[10px] text-gray-600 mb-2 tracking-widest uppercase">{"// Model płatności"}</p>
                 <div className="font-mono text-xs text-gray-400 leading-relaxed">
                   <span className="text-matrix font-bold">20%</span> na start projektu<br />
                   <span className="text-cyan font-bold">80%</span> po pełnej akceptacji
